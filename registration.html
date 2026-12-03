@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - Joshua Naibaho</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, .font-editorial {
+            font-family: 'Newsreader', serif;
+        }
+    </style>
+</head>
+<body class="bg-[#FAF9F6] text-[#141413] flex flex-col min-h-screen">
+
+    <header class="border-b border-[#E5E4DF] bg-[#FAF9F6] sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="font-editorial text-xl font-medium">Joshua Naibaho</a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm text-[#5C5A55]">
+                <a href="index.html" class="hover:text-[#141413]">Home</a>
+                <a href="about.html" class="hover:text-[#141413]">About</a>
+                <a href="portofolio.html" class="hover:text-[#141413]">Portfolio</a>
+                <a href="grade.html" class="hover:text-[#141413]">Grade System</a>
+                <a href="registration.html" class="bg-[#D97757] text-white px-4 py-2 rounded-lg font-medium">Register</a>
+            </nav>
+
+            <button id="mobile-menu-btn" class="md:hidden border border-[#E5E4DF] px-3 py-1.5 rounded-lg text-sm">
+                Menu
+            </button>
+        </div>
+
+        <nav id="mobile-menu" class="hidden md:hidden border-t border-[#E5E4DF] px-6 py-4 space-y-3 text-sm bg-[#FAF9F6]">
+            <a href="index.html" class="block text-[#5C5A55]">Home</a>
+            <a href="about.html" class="block text-[#5C5A55]">About</a>
+            <a href="portofolio.html" class="block text-[#5C5A55]">Portfolio</a>
+            <a href="grade.html" class="block text-[#5C5A55]">Grade System</a>
+            <a href="registration.html" class="block text-[#D97757] font-medium">Register</a>
+        </nav>
+    </header>
+
+    <main class="flex-1">
+        <section class="max-w-5xl mx-auto px-6 py-16">
+            <p class="text-sm text-[#D97757] font-medium mb-2">Student Portal</p>
+            <h1 class="text-4xl md:text-5xl font-medium mb-3">Student Registration Form</h1>
+            <p class="text-[#5C5A55] mb-10">Register your UNAI student account with valid campus credentials.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+
+                <div class="bg-white border border-[#E5E4DF] rounded-2xl p-6 md:p-8">
+                    <h2 class="text-2xl font-medium mb-6">Account Details</h2>
+
+                    <form id="registerForm" class="space-y-4" novalidate>
+                        <div>
+                            <label for="fullName" class="block text-sm font-medium mb-1.5">Full Name</label>
+                            <input type="text" id="fullName" placeholder="e.g. Joshua Naibaho"
+                                class="w-full bg-[#FAF9F6] border border-[#E5E4DF] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#141413]">
+                            <p id="errorName" class="text-xs text-red-600 mt-1 hidden"></p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="nim" class="block text-sm font-medium mb-1.5">Student ID (NIM)</label>
+                                <input type="text" id="nim" placeholder="e.g. 2481001"
+                                    class="w-full bg-[#FAF9F6] border border-[#E5E4DF] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#141413]">
+                                <p id="errorNim" class="text-xs text-red-600 mt-1 hidden"></p>
+                            </div>
+
+                            <div>
+                                <label for="phone" class="block text-sm font-medium mb-1.5">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="e.g. 081234567890"
+                                    class="w-full bg-[#FAF9F6] border border-[#E5E4DF] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#141413]">
+                                <p id="errorPhone" class="text-xs text-red-600 mt-1 hidden"></p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium mb-1.5">UNAI Email</label>
+                            <input type="email" id="email" placeholder="2481001@unai.edu"
+                                class="w-full bg-[#FAF9F6] border border-[#E5E4DF] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#141413]">
+                            <p id="errorEmail" class="text-xs text-red-600 mt-1 hidden"></p>
+                        </div>
+
+                        <div>
+                            <label for="major" class="block text-sm font-medium mb-1.5">Major / Study Program</label>
+                            <select id="major"
+                                class="w-full bg-[#FAF9F6] border border-[#E5E4DF] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#141413]">
+                                <option value="">-- Select Major --</option>
+                                <option value="Information Systems">Information Systems</option>
+                                <option value="Informatics Engineering">Informatics Engineering</option>
+                                <option value="Accounting">Accounting</option>
+                                <option value="Management">Management</option>
+                                <option value="Nursing">Nursing</option>
+                                <option value="Philosophy">Philosophy</option>
+                                <option value="Digital Buisness">Digital Buisness</option>
+                                <option value="Mathematic">Matchematic</option>
+                                <option value="Pharmacy">Pharmacy</option>
+                            </select>
+                            <p id="errorMajor" class="text-xs text-red-600 mt-1 hidden"></p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="password" class="block text-sm font-medium mb-1.5">Password</label>
+                                <input type="password" id="password" placeholder="Min. 8 characters"
+                                    class="w-full bg-[#FAF9F6] border border-[#E5E4DF] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#141413]">
+                                <p id="errorPassword" class="text-xs text-red-600 mt-1 hidden"></p>
+                            </div>
+
+                            <div>
+                                <label for=confirmPassword" class="block text-sm font-medium mb-1.5">Confirm Password</label>
+                                <input type="password" id="confirmPassword" placeholder="Repeat password"
+                                    class="w-full bg-[#FAF9F6] border border-[#E5E4DF] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#141413]">
+                                <p id="errorConfirm" class="text-xs text-red-600 mt-1 hidden"></p>
+                            </div>
+                        </div>
+
+                        <div class="pt-1">
+                            <label class="flex items-start gap-2.5 text-sm text-[#5C5A55] cursor-pointer">
+                            <input type="checkbox" id="agree" class="mt-1 rounded border-[#E5E4DF]">
+                            <span>I confirm that the student data entered above is accurate.</span>
+                        </label>
+                        <p id="errorAgree" class="text-xs text-red-600 mt-1 hidden"></p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-3">
+                        <button type="submit" class="bg-[#141413] text-[#FAF9F6] px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-[#2c2c2a]">
+                            Register Now
+                        </button>
+                        <button type="reset" id="resetBtn" class="bg-white border border-[#E5E4DF] text-[#141413] px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-[#F2F0E9]">
+                            Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-white border border-[#E5E4DF] rounded-2xl p-6 md:p-8">
+                    <h2 class="text-2xl font-medium mb-4">Registration Rules</h2>
+                    <ul class="space-y-2.5 text-sm text-[#5C5A55] list-disc pl-5">
+                        <li>Full name must contain at least 3 letters without numbers.</li>
+                        <li>NIM must consist of 7 to 10 numeric digits.</li>
+                        <li>Email must use an active <span class="text-[#141413] font-medium">@unai.edu</span> domain.</li>
+                        <li>Phone number must start with <span class="text-[#141413] font-medium">08</span> or <span class="text-[#141413] font-medium">62</span> (10–14 digits).</li>
+                        <li>Password must be at least 8 characters with uppercase, lowercase, and a number.</li>
+                    </ul>
+                </div>
+
+            <section id="successBox" class="hidden bg-[#F2F0E9] border border-[#E5E4DF] rounded-2xl p-6 md:p-8">
+                <p class="text-xs font-medium text-[#D97757] uppercase tracking-wider mb-2">Registration Successful</p>
+                <h3 class="text-xl font-medium text-[#141413] mb-3" id="summaryName"></h3>
+                <div class="space-y-1.5 text-sm text-[#5C5A55] border-t border-[#E5E4DF] pt-3">
+                    <p id="summaryNim"></p>
+                    <p id="summaryEmail"></p>
+                    <p id="summaryPhone"></p>
+                    <p id="summaryMajor"></p>
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="border-t border-[#E5E4DF] py-6 text-sm text-[#5C5A55]">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p>&copy; 2026 Joshua Naibaho</p>
+        <div class="flex gap-5">
+            <a href="about.html" class="hover:text-[#141413]">About</a>
+            <a href="portofolio.html" class="hover:text-[#141413]">Portfolio</a>
+            <a href="grade.html" class="hover:text-[#141413]">Grade System</a>
+            <a href="registration.html" class="hover:text-[#141413]">Register</a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/registration.js"></script>
+</body>
+</html>
